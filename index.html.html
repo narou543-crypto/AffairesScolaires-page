@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Librairie EL NADJAH</title>
+  <style>
+    :root{
+      --bg:#f4f8ff;--bg-soft:#eef4ff;--card:#ffffff;--primary:#1e6de0;--primary-dark:#114b9d;
+      --primary-soft:#ddebff;--accent:#0a3876;--text:#1c2e49;--muted:#647796;--border:#d7e4fb;
+      --success:#1d9d64;--danger:#d9485f;--shadow:0 14px 34px rgba(17,65,140,.11);--radius:24px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Arial,Helvetica,sans-serif;background:
+      radial-gradient(circle at top right,#dceaff 0,transparent 22%),
+      radial-gradient(circle at top left,#ecf4ff 0,transparent 24%),var(--bg);
+      color:var(--text);line-height:1.5;overflow-x:hidden
+    }
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    button,input,textarea{font:inherit}
+    .container{width:min(1150px,92%);margin:auto}
+    .topbar{background:linear-gradient(90deg,var(--accent),var(--primary));color:#fff;padding:10px 0;font-size:.95rem}
+    .topbar-inner{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--accent);cursor:pointer}
+    .brand-logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--primary),#77a8ff);color:#fff;display:grid;place-items:center;font-size:1.15rem;font-weight:900;box-shadow:var(--shadow)}
+    .brand small{display:block;color:var(--muted);font-weight:700;font-size:.84rem;margin-top:2px}
+    .nav-links{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-weight:700}
+    .nav-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .badge-cod{background:#eafaf2;color:#17784d;border:1px solid #c8efd9;padding:10px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
+    .cart-toggle{
+      border:none;background:linear-gradient(135deg,var(--primary),#5f97f8);color:#fff;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:var(--shadow);position:relative
+    }
+    .cart-count{
+      position:absolute;top:-8px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#ff7f2a;color:#fff;font-size:.82rem;display:grid;place-items:center;border:2px solid #fff
+    }
+
+    .hero{padding:38px 0 26px}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+    .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero-content{padding:34px}
+    .tag{display:inline-block;background:var(--primary-soft);color:var(--primary-dark);padding:8px 14px;border-radius:999px;font-weight:700;font-size:.92rem;margin-bottom:16px}
+    h1{font-size:clamp(2rem,4.3vw,3.45rem);line-height:1.08;margin-bottom:14px;color:var(--accent)}
+    .hero-content p{color:var(--muted);margin-bottom:20px;max-width:58ch}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+    .btn{border:none;border-radius:999px;padding:14px 22px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .btn-primary{color:#fff;background:linear-gradient(135deg,var(--primary),#79a8ff);box-shadow:var(--shadow)}
+    .btn-outline{border:2px solid var(--border);color:var(--primary-dark);background:#fff}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .stat{background:var(--bg-soft);border:1px solid var(--border);border-radius:18px;padding:14px;text-align:center}
+    .stat strong{display:block;color:var(--primary-dark);font-size:1.18rem;margin-bottom:3px}
+
+    .hero-side{padding:26px;position:relative;overflow:hidden}
+    .bubble{position:absolute;border-radius:50%;background:#dbe9ff;opacity:.65;animation:float 5s ease-in-out infinite}
+    .b1{width:100px;height:100px;top:14px;right:18px}.b2{width:58px;height:58px;left:24px;bottom:80px;animation-delay:1s}.b3{width:34px;height:34px;right:70px;bottom:28px;animation-delay:1.5s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .shop-card{position:relative;z-index:1}
+    .shop-card h2{color:var(--accent);margin-bottom:10px;font-size:1.65rem}
+    .shop-card ul{margin:14px 0 20px 20px;color:var(--muted)}
+    .shop-card li{margin-bottom:8px}
+    .contact-mini{display:grid;gap:10px;margin-top:16px;color:var(--muted);font-size:.96rem}
+
+    .section{padding:26px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    .section-head h2{font-size:clamp(1.45rem,3vw,2.15rem);color:var(--accent)}
+    .section-head p{color:var(--muted)}
+    .filters{display:flex;gap:10px;flex-wrap:wrap}
+    .filter-btn{border:none;padding:10px 14px;border-radius:999px;background:#fff;border:1px solid var(--border);color:var(--primary-dark);font-weight:700;cursor:pointer}
+    .filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product-card{background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;transition:.22s ease}
+    .product-card:hover{transform:translateY(-5px)}
+    .product-image-wrap{position:relative;background:linear-gradient(135deg,#edf4ff,#d9e8ff);padding:18px;min-height:210px;display:grid;place-items:center}
+    .product-image{width:100%;height:170px;object-fit:contain;border-radius:16px;background:#fff;padding:8px}
+    .product-badge{position:absolute;top:14px;left:14px;background:#fff;border:1px solid var(--border);color:var(--primary-dark);border-radius:999px;padding:6px 10px;font-size:.82rem;font-weight:700}
+    .product-body{padding:18px}
+    .product-title{font-size:1.05rem;margin-bottom:8px;color:var(--accent)}
+    .product-desc{color:var(--muted);font-size:.94rem;min-height:44px;margin-bottom:12px}
+    .price-row{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}
+    .price{font-size:1.18rem;font-weight:800;color:var(--primary-dark)}
+    .stock{color:var(--success);font-size:.88rem;font-weight:700}
+    .product-actions{display:flex;gap:10px}
+    .qty-mini{width:64px;text-align:center;border:1px solid var(--border);border-radius:14px;padding:12px 8px;background:var(--bg-soft)}
+    .add-btn{flex:1;border:none;border-radius:14px;background:linear-gradient(135deg,var(--primary),#72a3ff);color:#fff;font-weight:800;cursor:pointer;padding:12px 14px}
+
+    .advantages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .adv{background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:22px}
+    .adv .icon{width:58px;height:58px;border-radius:18px;background:var(--bg-soft);color:var(--primary-dark);display:grid;place-items:center;font-size:1.6rem;margin-bottom:12px}
+    .adv h3{margin-bottom:8px;color:var(--accent)}
+    .adv p{color:var(--muted)}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .contact-card{background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:24px}
+    .contact-card h3{color:var(--accent);margin-bottom:12px}
+    .contact-card p,.contact-card li{color:var(--muted)}
+    .contact-card ul{padding-left:20px;display:grid;gap:10px}
+
+    footer{padding:28px 0 38px}
+    .footer-card{background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .footer-card p{color:var(--muted)}
+
+    .overlay{position:fixed;inset:0;background:rgba(7,22,48,.36);opacity:0;visibility:hidden;transition:.25s ease;z-index:90}
+    .overlay.show{opacity:1;visibility:visible}
+
+    .cart-drawer,.admin-drawer,.login-modal{
+      position:fixed;background:#fff;z-index:100;box-shadow:-10px 0 30px rgba(7,22,48,.14);transition:.3s ease
+    }
+    .cart-drawer{
+      top:0;right:-430px;width:min(430px,100vw);height:100vh;display:flex;flex-direction:column;border-left:1px solid var(--border)
+    }
+    .cart-drawer.show{right:0}
+
+    .admin-drawer{
+      top:0;left:-540px;width:min(540px,100vw);height:100vh;display:flex;flex-direction:column;border-right:1px solid var(--border)
+    }
+    .admin-drawer.show{left:0}
+
+    .login-modal{
+      left:50%;top:50%;transform:translate(-50%,-50%) scale(.94);
+      width:min(430px,92vw);border-radius:24px;border:1px solid var(--border);
+      opacity:0;visibility:hidden;
+    }
+    .login-modal.show{
+      opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);
+    }
+
+    .drawer-header{padding:18px 18px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:14px}
+    .drawer-header h3{color:var(--accent);font-size:1.25rem}
+    .drawer-close{border:none;background:var(--bg-soft);color:var(--accent);width:42px;height:42px;border-radius:14px;cursor:pointer;font-size:1.2rem}
+
+    .cart-body{flex:1;overflow:auto;padding:16px;display:grid;gap:14px;align-content:start}
+    .admin-body{flex:1;overflow:auto;padding:16px;display:grid;gap:16px;align-content:start}
+    .empty-cart{text-align:center;color:var(--muted);padding:50px 12px}
+    .cart-item{display:grid;grid-template-columns:72px 1fr;gap:12px;border:1px solid var(--border);border-radius:18px;padding:12px;background:#fbfdff}
+    .cart-item img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid var(--border);padding:6px}
+    .cart-item h4{color:var(--accent);font-size:1rem;margin-bottom:6px}
+    .cart-item .meta{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+    .cart-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .qty-box{display:flex;align-items:center;gap:8px;background:var(--bg-soft);border:1px solid var(--border);border-radius:999px;padding:6px}
+    .qty-box button{width:30px;height:30px;border:none;border-radius:50%;background:#fff;color:var(--accent);cursor:pointer;font-weight:800}
+    .remove-btn{border:none;background:#fff1f1;color:#c43f3f;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:700}
+    .cart-footer{border-top:1px solid var(--border);padding:16px;background:#fcfeff}
+    .summary-row{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;color:var(--muted)}
+    .summary-total{color:var(--accent);font-size:1.24rem;font-weight:800;margin:8px 0 14px;display:flex;justify-content:space-between;gap:10px}
+    .checkout-note{background:#edf7ff;color:var(--primary-dark);border:1px solid var(--border);border-radius:16px;padding:12px;font-size:.92rem;margin-bottom:12px}
+    .whatsapp-btn{width:100%;border:none;border-radius:16px;padding:14px 16px;background:#22c55e;color:#fff;font-weight:800;cursor:pointer;margin-bottom:10px}
+    .clear-btn{width:100%;border:none;border-radius:16px;padding:13px 16px;background:#fff;color:var(--primary-dark);border:1px solid var(--border);font-weight:800;cursor:pointer}
+
+    .admin-card{background:#fbfdff;border:1px solid var(--border);border-radius:20px;padding:14px}
+    .admin-card h4{color:var(--accent);margin-bottom:10px}
+    .admin-form{display:grid;gap:12px}
+    .admin-form label{display:grid;gap:6px;color:var(--accent);font-weight:700;font-size:.95rem}
+    .admin-form input,.admin-form textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--text)}
+    .admin-form textarea{min-height:88px;resize:vertical}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .small-btn,.ghost-btn,.danger-btn,.secondary-btn{
+      border:none;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer
+    }
+    .small-btn{background:linear-gradient(135deg,var(--primary),#72a3ff);color:#fff}
+    .ghost-btn{background:#fff;border:1px solid var(--border);color:var(--primary-dark)}
+    .danger-btn{background:var(--danger);color:#fff}
+    .secondary-btn{background:#e8f0ff;color:var(--primary-dark)}
+    .products-list-mini{display:grid;gap:10px}
+    .mini-product{border:1px solid var(--border);border-radius:16px;padding:12px;background:#fff;display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .mini-product strong{color:var(--accent)}
+    .mini-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .hint{font-size:.9rem;color:var(--muted)}
+    .login-body{padding:18px;display:grid;gap:12px}
+    .login-body input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--border)}
+    .error{color:var(--danger);font-size:.9rem;display:none}
+
+    @media (max-width:1050px){
+      .hero-grid,.contact-grid{grid-template-columns:1fr}
+      .products{grid-template-columns:repeat(3,1fr)}
+      .advantages{grid-template-columns:1fr}
+    }
+    @media (max-width:760px){
+      .nav{flex-direction:column;align-items:flex-start}
+      .nav-links,.nav-actions{width:100%}
+      .hero-stats,.products{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .hero-content,.hero-side,.contact-card{padding:20px 16px}
+      .hero-stats,.products{grid-template-columns:1fr}
+      .topbar-inner,.footer-card{flex-direction:column;align-items:flex-start}
+      .product-actions,.admin-actions{flex-direction:column}
+      .qty-mini{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>📍 Cité 100 logements, Chorfa Centre, Bouira</span>
+      <span>💵 Paiement à la livraison uniquement</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand" id="secretBrand">
+        <span class="brand-logo">MB</span>
+        <span>Librairie EL NADJAH<small>Chez Abedelmalek Boucetta</small></span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#products">Produits</a>
+        <a href="#advantages">Services</a>
+        <a href="#infos">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="badge-cod">Paiement à la livraison</span>
+        <button class="cart-toggle" id="cartToggle">
+          🛒 Panier
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="panel hero-content">
+        <span class="tag">Articles scolaires et bureautique</span>
+        <h1>Tout pour l’école et le bureau 💙</h1>
+        <p>Commandez vos fournitures scolaires simplement en ligne. Prix en dinar algérien et paiement à la livraison.</p>
+
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">Voir les produits</a>
+          <button class="btn btn-outline" onclick="openCart()">Ouvrir le panier</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat"><strong id="productsCount">0</strong><span>Produits</span></div>
+          <div class="stat"><strong>DA</strong><span>Prix en dinar algérien</span></div>
+          <div class="stat"><strong>COD</strong><span>Paiement à la livraison</span></div>
+        </div>
+      </div>
+
+      <div class="panel hero-side">
+        <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+        <div class="shop-card">
+          <span class="tag">Librairie EL NADJAH</span>
+          <h2>Tout pour l’école et le bureau</h2>
+          <ul>
+            <li>Articles scolaires et bureautique</li>
+            <li>Jeux éducatifs et guides scolaires</li>
+            <li>Cartables, sacs et sacs à dos</li>
+          </ul>
+          <div class="contact-mini">
+            <span>📞 07 74 83 63 41</span>
+            <span>📘 Librairie El nadjah_Malek Boucetta</span>
+            <span>📷 librairie_el_nadjah</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>Nos produits</h2><p>Choisissez la quantité puis ajoutez au panier.</p></div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="products" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="advantages">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>Pourquoi nous choisir ?</h2><p>Un service simple, rapide et pratique.</p></div>
+      </div>
+      <div class="advantages">
+        <div class="adv"><div class="icon">🛒</div><h3>Commande simple</h3><p>Ajoutez vos produits au panier et envoyez votre demande en quelques secondes.</p></div>
+        <div class="adv"><div class="icon">💵</div><h3>Paiement à la livraison</h3><p>Payez à la réception de votre commande.</p></div>
+        <div class="adv"><div class="icon">📱</div><h3>Contact rapide</h3><p>Nous restons disponibles pour confirmer les commandes et répondre rapidement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="infos">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <h3>Informations</h3>
+        <ul>
+          <li><strong>Nom:</strong> Librairie EL NADJAH</li>
+          <li><strong>Gérant:</strong> Abedelmalek Boucetta</li>
+          <li><strong>Adresse:</strong> Cité 100 logements, Chorfa Centre, Bouira</li>
+          <li><strong>Téléphone:</strong> 07 74 83 63 41</li>
+        </ul>
+      </div>
+      <div class="contact-card">
+        <h3>Réseaux sociaux</h3>
+        <ul>
+          <li><strong>Facebook:</strong> Librairie El nadjah_Malek Boucetta</li>
+          <li><strong>Instagram:</strong> librairie_el_nadjah</li>
+          <li><strong>Mode de paiement:</strong> Paiement à la livraison</li>
+          <li><strong>Ville:</strong> Bouira</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-card">
+      <div class="brand">
+        <span class="brand-logo">MB</span>
+        <span>Librairie EL NADJAH<small>Boutique scolaire en ligne</small></span>
+      </div>
+      <p>Commande en ligne avec panier et confirmation via WhatsApp.</p>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Panier">
+    <div class="drawer-header">
+      <h3>🛒 Votre panier</h3>
+      <button class="drawer-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="summary-row"><span>Sous-total</span><span id="subtotalText">0 DA</span></div>
+      <div class="summary-row"><span>Paiement</span><span>À la livraison</span></div>
+      <div class="summary-total"><span>Total</span><span id="totalText">0 DA</span></div>
+      <div class="checkout-note">Cliquez pour envoyer votre commande via WhatsApp.</div>
+      <button class="whatsapp-btn" id="checkoutBtn">Commander via WhatsApp</button>
+      <button class="clear-btn" id="clearCartBtn">Vider le panier</button>
+    </div>
+  </aside>
+
+  <aside class="admin-drawer" id="adminDrawer" aria-label="Admin panel">
+    <div class="drawer-header">
+      <h3>⚙️ Admin produits</h3>
+      <button class="drawer-close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <div class="admin-body">
+      <div class="admin-card">
+        <h4>Ajouter / modifier un produit</h4>
+        <form class="admin-form" id="adminForm">
+          <input type="hidden" id="productId" />
+          <label>Nom du produit<input type="text" id="productTitle" required /></label>
+          <label>Catégorie<input type="text" id="productCategory" required /></label>
+          <label>Prix (DA)<input type="number" id="productPrice" min="1" required /></label>
+          <label>Badge<input type="text" id="productBadge" /></label>
+          <label>État du stock<input type="text" id="productStock" value="Disponible" /></label>
+          <label>Lien image ou chemin image<input type="text" id="productImage" placeholder="images/cahier.jpg ou https://..." required /></label>
+          <label>Description<textarea id="productDescription"></textarea></label>
+
+          <div class="admin-actions">
+            <button type="submit" class="small-btn">Enregistrer</button>
+            <button type="button" class="ghost-btn" id="resetFormBtn">Nouveau produit</button>
+          </div>
+          <p class="hint">هذه اللوحة مخفية ولا تظهر إلا بعد كلمة السر.</p>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <h4>Produits actuels</h4>
+        <div class="products-list-mini" id="adminProductsList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="login-modal" id="loginModal">
+    <div class="drawer-header">
+      <h3>🔒 Admin</h3>
+      <button class="drawer-close" onclick="closeLogin()">✕</button>
+    </div>
+    <div class="login-body">
+      <p class="hint">أدخلي كلمة السر لفتح لوحة الإدارة.</p>
+      <input type="password" id="adminPassword" placeholder="Mot de passe">
+      <div class="error" id="loginError">Mot de passe incorrect.</div>
+      <button class="small-btn" id="loginBtn">Entrer</button>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD = "nadjah2026"; // بدليه لاحقًا
+    const whatsappNumber = "213774836341";
+
+    const defaultProducts = [
+      {
+        id: 1,
+        title: "Lot de cahiers 96 pages",
+        category: "Cahiers",
+        price: 450,
+        stock: "Disponible",
+        badge: "Populaire",
+        image: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=600&q=80",
+        description: "Cahiers scolaires pour usage quotidien."
+      },
+      {
+        id: 2,
+        title: "Pack stylos bleu/noir/rouge",
+        category: "Stylos",
+        price: 280,
+        stock: "Disponible",
+        badge: "Promo",
+        image: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=600&q=80",
+        description: "Stylos utiles pour l’école et le bureau."
+      },
+      {
+        id: 3,
+        title: "Trousse scolaire",
+        category: "Accessoires",
+        price: 650,
+        stock: "Disponible",
+        badge: "Nouveau",
+        image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80",
+        description: "Trousse pratique pour ranger les fournitures."
+      },
+      {
+        id: 4,
+        title: "Sac à dos scolaire",
+        category: "Sacs",
+        price: 3200,
+        stock: "Disponible",
+        badge: "Top",
+        image: "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=600&q=80",
+        description: "Sac spacieux et confortable."
+      }
+    ];
+
+    let products = JSON.parse(localStorage.getItem("elnadjah_onefile_products") || "null") || [...defaultProducts];
+    let selectedCategory = "Tous";
+    let cart = JSON.parse(localStorage.getItem("elnadjah_onefile_cart") || "[]");
+
+    const productsGrid = document.getElementById("productsGrid");
+    const filters = document.getElementById("filters");
+    const cartItems = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const subtotalText = document.getElementById("subtotalText");
+    const totalText = document.getElementById("totalText");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const adminDrawer = document.getElementById("adminDrawer");
+    const loginModal = document.getElementById("loginModal");
+    const overlay = document.getElementById("overlay");
+    const productsCount = document.getElementById("productsCount");
+    const adminProductsList = document.getElementById("adminProductsList");
+    const adminForm = document.getElementById("adminForm");
+
+    function persistProducts(){
+      localStorage.setItem("elnadjah_onefile_products", JSON.stringify(products));
+    }
+
+    function formatDZD(value){
+      return Number(value).toLocaleString("fr-FR") + " DA";
+    }
+
+    function saveCart(){
+      localStorage.setItem("elnadjah_onefile_cart", JSON.stringify(cart));
+    }
+
+    function buildFilters(){
+      const categories = ["Tous", ...new Set(products.map(p => p.category).filter(Boolean))];
+      filters.innerHTML = categories.map(cat => `
+        <button class="filter-btn ${cat === selectedCategory ? 'active' : ''}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>
+      `).join("");
+    }
+
+    function setCategory(category){
+      selectedCategory = category;
+      buildFilters();
+      renderProducts();
+    }
+
+    function renderProducts(){
+      productsCount.textContent = products.length;
+      const filtered = selectedCategory === "Tous" ? products : products.filter(p => p.category === selectedCategory);
+
+      if(filtered.length === 0){
+        productsGrid.innerHTML = `<div class="panel" style="padding:20px;grid-column:1/-1;color:var(--muted);">Aucun produit disponible pour le moment.</div>`;
+        return;
+      }
+
+      productsGrid.innerHTML = filtered.map(product => `
+        <article class="product-card">
+          <div class="product-image-wrap">
+            <span class="product-badge">${product.badge || 'Produit'}</span>
+            <img class="product-image" src="${product.image}" alt="${product.title}" onerror="this.src='https://via.placeholder.com/500x350/edf4ff/1f6fe5?text=Image+Produit';">
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">${product.title}</h3>
+            <p class="product-desc">${product.description || ''}</p>
+            <div class="price-row">
+              <div class="price">${formatDZD(product.price)}</div>
+              <div class="stock">${product.stock || 'Disponible'}</div>
+            </div>
+            <div class="product-actions">
+              <input class="qty-mini" type="number" min="1" value="1" id="qty-${product.id}">
+              <button class="add-btn" onclick="addToCart(${product.id})">Ajouter au panier</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(productId){
+      const product = products.find(p => p.id === productId);
+      if(!product) return;
+      const qtyInput = document.getElementById(`qty-${productId}`);
+      const quantity = Math.max(1, parseInt(qtyInput.value) || 1);
+      const existing = cart.find(item => item.id === productId);
+
+      if(existing){ existing.quantity += quantity; }
+      else { cart.push({ id: product.id, title: product.title, price: product.price, image: product.image, quantity }); }
+
+      saveCart();
+      renderCart();
+      openCart();
+    }
+
+    function increaseQty(productId){
+      const item = cart.find(i => i.id === productId);
+      if(!item) return;
+      item.quantity += 1;
+      saveCart();
+      renderCart();
+    }
+
+    function decreaseQty(productId){
+      const item = cart.find(i => i.id === productId);
+      if(!item) return;
+      item.quantity -= 1;
+      if(item.quantity <= 0) cart = cart.filter(i => i.id !== productId);
+      saveCart();
+      renderCart();
+    }
+
+    function removeFromCart(productId){
+      cart = cart.filter(item => item.id !== productId);
+      saveCart();
+      renderCart();
+    }
+
+    function getSubtotal(){
+      return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    }
+
+    function renderCart(){
+      cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const subtotal = getSubtotal();
+      subtotalText.textContent = formatDZD(subtotal);
+      totalText.textContent = formatDZD(subtotal);
+
+      if(cart.length === 0){
+        cartItems.innerHTML = `<div class="empty-cart"><p>Votre panier est vide.</p><p style="margin-top:8px;">Ajoutez des produits pour commencer.</p></div>`;
+        return;
+      }
+
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.title}" onerror="this.src='https://via.placeholder.com/200x200/edf4ff/1f6fe5?text=Produit';">
+          <div>
+            <h4>${item.title}</h4>
+            <div class="meta">${formatDZD(item.price)} × ${item.quantity}</div>
+            <div class="cart-controls">
+              <div class="qty-box">
+                <button onclick="decreaseQty(${item.id})">−</button>
+                <span>${item.quantity}</span>
+                <button onclick="increaseQty(${item.id})">+</button>
+              </div>
+              <button class="remove-btn" onclick="removeFromCart(${item.id})">Supprimer</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminList(){
+      if(products.length === 0){
+        adminProductsList.innerHTML = `<div class="hint">Aucun produit pour le moment.</div>`;
+        return;
+      }
+
+      adminProductsList.innerHTML = products.map(product => `
+        <div class="mini-product">
+          <div>
+            <strong>${product.title}</strong>
+            <div class="hint">${product.category} • ${formatDZD(product.price)}</div>
+          </div>
+          <div class="mini-actions">
+            <button class="secondary-btn" onclick="editProduct(${product.id})">Modifier</button>
+            <button class="danger-btn" onclick="deleteProduct(${product.id})">Supprimer</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function resetForm(){
+      adminForm.reset();
+      document.getElementById("productId").value = "";
+      document.getElementById("productStock").value = "Disponible";
+    }
+
+    function editProduct(id){
+      const p = products.find(item => item.id === id);
+      if(!p) return;
+      document.getElementById("productId").value = p.id;
+      document.getElementById("productTitle").value = p.title;
+      document.getElementById("productCategory").value = p.category;
+      document.getElementById("productPrice").value = p.price;
+      document.getElementById("productBadge").value = p.badge || "";
+      document.getElementById("productStock").value = p.stock || "";
+      document.getElementById("productImage").value = p.image || "";
+      document.getElementById("productDescription").value = p.description || "";
+      openAdmin();
+    }
+
+    function deleteProduct(id){
+      products = products.filter(p => p.id !== id);
+      persistProducts();
+      cart = cart.filter(item => item.id !== id);
+      saveCart();
+      renderAll();
+      resetForm();
+    }
+
+    adminForm.addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const idValue = document.getElementById("productId").value;
+      const data = {
+        id: idValue ? Number(idValue) : Date.now(),
+        title: document.getElementById("productTitle").value.trim(),
+        category: document.getElementById("productCategory").value.trim(),
+        price: Number(document.getElementById("productPrice").value),
+        badge: document.getElementById("productBadge").value.trim() || "Produit",
+        stock: document.getElementById("productStock").value.trim() || "Disponible",
+        image: document.getElementById("productImage").value.trim(),
+        description: document.getElementById("productDescription").value.trim()
+      };
+
+      if(idValue){
+        products = products.map(p => p.id === Number(idValue) ? data : p);
+      } else {
+        products.unshift(data);
+      }
+
+      persistProducts();
+      renderAll();
+      resetForm();
+    });
+
+    document.getElementById("resetFormBtn").addEventListener("click", resetForm);
+
+    function openCart(){
+      closeLogin();
+      cartDrawer.classList.add("show");
+      overlay.classList.add("show");
+    }
+    function closeCart(){
+      cartDrawer.classList.remove("show");
+      if(!adminDrawer.classList.contains("show") && !loginModal.classList.contains("show")) overlay.classList.remove("show");
+    }
+
+    function openLogin(){
+      document.getElementById("adminPassword").value = "";
+      document.getElementById("loginError").style.display = "none";
+      loginModal.classList.add("show");
+      overlay.classList.add("show");
+    }
+    function closeLogin(){
+      loginModal.classList.remove("show");
+      if(!cartDrawer.classList.contains("show") && !adminDrawer.classList.contains("show")) overlay.classList.remove("show");
+    }
+
+    function openAdmin(){
+      closeLogin();
+      closeCart();
+      adminDrawer.classList.add("show");
+      overlay.classList.add("show");
+    }
+    function closeAdmin(){
+      adminDrawer.classList.remove("show");
+      if(!cartDrawer.classList.contains("show") && !loginModal.classList.contains("show")) overlay.classList.remove("show");
+    }
+
+    function closeAll(){
+      cartDrawer.classList.remove("show");
+      adminDrawer.classList.remove("show");
+      loginModal.classList.remove("show");
+      overlay.classList.remove("show");
+    }
+
+    document.getElementById("cartToggle").addEventListener("click", openCart);
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      cart = [];
+      saveCart();
+      renderCart();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if(cart.length === 0){
+        alert("Le panier est vide.");
+        return;
+      }
+
+      const lines = cart.map(item =>
+        `- ${item.title} | ${item.quantity} × ${formatDZD(item.price)} = ${formatDZD(item.price * item.quantity)}`
+      ).join("%0A");
+
+      const total = formatDZD(getSubtotal());
+      const message =
+        `Bonjour, je souhaite confirmer cette commande depuis le site Librairie EL NADJAH :%0A%0A` +
+        lines +
+        `%0A%0ATotal : ${total}` +
+        `%0AMode de paiement : paiement à la livraison`;
+
+      window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const value = document.getElementById("adminPassword").value;
+      if(value === ADMIN_PASSWORD){
+        openAdmin();
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
+    });
+
+    let secretClicks = 0;
+    let secretTimer = null;
+    document.getElementById("secretBrand").addEventListener("click", () => {
+      secretClicks++;
+      clearTimeout(secretTimer);
+      secretTimer = setTimeout(() => { secretClicks = 0; }, 1200);
+      if(secretClicks >= 5){
+        secretClicks = 0;
+        openLogin();
+      }
+    });
+
+    function renderAll(){
+      buildFilters();
+      renderProducts();
+      renderAdminList();
+      renderCart();
+    }
+
+    renderAll();
+    resetForm();
+  </script>
+</body>
+</html>
